@@ -30,6 +30,9 @@
   --color-border: var(--border);
   --color-input: var(--border);
   --color-ring: var(--ring);
+  --color-header: var(--header);
+  --color-lavender: #9671f6;
+  --color-ruby: #ff4757;
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -39,46 +42,64 @@
   --radius-3xl: calc(var(--radius) * 2.2);
 }
 
-:root,
-[data-theme='lavender'] {
+:root {
+  color-scheme: dark;
+  --radius: 1rem;
   --background: #0d0822;
+  --foreground: #f5f2ff;
+  --muted-foreground: color-mix(in oklab, var(--foreground) 74%, var(--background));
+  --header: #0d0822;
+}
+
+/* Each accent scope sets its own palette; derived tokens are redeclared so they resolve against it. */
+:root,
+[data-accent='lavender'] {
   --deep: #4b2e83;
   --mid: #6c44d9;
   --primary: #9671f6;
   --accent2: #bca6ff;
   --light: #ddd0ff;
-  --foreground: #f5f2ff;
 }
 
-[data-theme='pistachio'] {
-  --background: #0c1a0b;
-  --deep: #1b3b1a;
-  --mid: #2e5d2c;
-  --primary: #8fcf6a;
-  --accent2: #5b8f43;
-  --light: #c7e9a5;
-  --foreground: #f3fbe6;
-}
-
-[data-theme='ruby'] {
-  --background: #170306;
+[data-accent='ruby'] {
   --deep: #5b0a14;
-  --mid: #8f0417;
+  --mid: #c0283a;
   --primary: #ff4757;
-  --accent2: #e11d3a;
-  --light: #ffa3ae;
-  --foreground: #ffe8eb;
+  --accent2: #ff7381;
+  --light: #ffb3bb;
 }
 
-:root {
-  color-scheme: dark;
-  --radius: 1rem;
+[data-accent='pistachio'] {
+  --deep: #1f4a1e;
+  --mid: #3f7a35;
+  --primary: #8fcf6a;
+  --accent2: #a9dd8a;
+  --light: #cdecb0;
+}
+
+[data-accent='amber'] {
+  --deep: #5c3d05;
+  --mid: #b07d12;
+  --primary: #ffc857;
+  --accent2: #ffd67f;
+  --light: #ffe6b0;
+}
+
+[data-accent='cyan'] {
+  --deep: #0b3d52;
+  --mid: #1a7fa3;
+  --primary: #4cc9f0;
+  --accent2: #7dd8f4;
+  --light: #bdeefb;
+}
+
+:root,
+[data-accent] {
   --primary-foreground: var(--background);
-  --muted-foreground: color-mix(in oklab, var(--foreground) 74%, var(--background));
   --card: color-mix(in oklab, var(--deep) 22%, transparent);
   --popover: color-mix(in oklab, var(--deep) 30%, var(--background));
-  --secondary: color-mix(in oklab, var(--deep) 35%, var(--background));
-  --border: color-mix(in oklab, var(--light) 14%, transparent);
+  --secondary: color-mix(in oklab, var(--deep) 40%, var(--background));
+  --border: color-mix(in oklab, var(--primary) 26%, transparent);
   --ring: var(--light);
 }
 
@@ -88,14 +109,9 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
-    transition: background-color 0.6s ease;
   }
   body {
     @apply bg-background text-foreground font-sans;
-    transition:
-      background-color 0.6s ease,
-      color 0.6s ease;
   }
   :focus-visible {
     outline: 2px solid var(--light);
@@ -128,6 +144,18 @@
   border: 1px solid var(--border);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility glow-section {
+  background:
+    radial-gradient(45% 55% at 88% 15%, color-mix(in oklab, var(--mid) 22%, transparent), transparent 70%),
+    radial-gradient(40% 45% at 5% 90%, color-mix(in oklab, var(--deep) 35%, transparent), transparent 70%);
+}
+
+@utility glow-contact {
+  background:
+    radial-gradient(55% 60% at 15% 20%, color-mix(in oklab, #9671f6 28%, transparent), transparent 70%),
+    radial-gradient(55% 60% at 85% 85%, color-mix(in oklab, #ff4757 24%, transparent), transparent 70%);
 }
 
 @utility glow-ambient {

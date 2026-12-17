@@ -1,9 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Figtree } from 'next/font/google'
-import { ThemeProvider } from '@/components/theme-provider'
 import { contact, site } from '@/lib/portfolio-data'
-import { THEME_STORAGE_KEY, themeOrder } from '@/lib/themes'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({
@@ -72,10 +70,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(${JSON.stringify(
-  themeOrder,
-)}.indexOf(t)>-1){document.documentElement.dataset.theme=t;}}catch(e){}})();`
-
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -96,19 +90,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="lavender"
-      suppressHydrationWarning
       className={`${bricolage.variable} ${figtree.variable} bg-background`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
       <body className="antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

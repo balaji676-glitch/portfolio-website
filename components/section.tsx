@@ -1,6 +1,7 @@
 'use client'
 
 import { motion, useReducedMotion } from 'framer-motion'
+import type { AccentName } from '@/lib/themes'
 import { cn } from '@/lib/utils'
 
 export function Reveal({
@@ -33,6 +34,7 @@ export function Section({
   intro,
   children,
   className,
+  accent = 'lavender',
 }: {
   id: string
   eyebrow: string
@@ -40,15 +42,22 @@ export function Section({
   intro?: string
   children: React.ReactNode
   className?: string
+  accent?: AccentName
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className={cn('px-5 py-20 md:px-8 md:py-28', className)}>
+    <section
+      id={id}
+      data-accent={accent}
+      aria-labelledby={`${id}-heading`}
+      className={cn('relative isolate scroll-mt-16 px-5 py-20 md:px-8 md:py-28', className)}
+    >
+      <div aria-hidden className="glow-section pointer-events-none absolute inset-0 -z-10" />
       <div className="mx-auto flex max-w-6xl flex-col gap-10 md:gap-14">
         <Reveal className="flex flex-col gap-3">
-          <p className="text-sm font-medium tracking-widest text-light uppercase">{eyebrow}</p>
+          <p className="text-sm font-medium tracking-widest text-primary uppercase">{eyebrow}</p>
           <h2
             id={`${id}-heading`}
-            className="font-display text-4xl font-bold tracking-tight text-balance md:text-5xl"
+            className="font-display text-4xl font-bold tracking-tight text-balance text-light md:text-5xl"
           >
             {title}
           </h2>
@@ -85,7 +94,7 @@ export function PillLink({
         'inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors',
         variant === 'primary'
           ? 'bg-primary text-primary-foreground hover:bg-light'
-          : 'glass text-foreground hover:bg-secondary',
+          : 'glass text-foreground hover:border-primary hover:bg-secondary',
         className,
       )}
     >
@@ -95,5 +104,8 @@ export function PillLink({
   )
 }
 
+export const solidPillButtonClass =
+  'inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-light'
+
 export const pillButtonClass =
-  'glass inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary'
+  'glass inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:bg-secondary'
