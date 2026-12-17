@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-figtree), 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-deep: var(--deep);
+  --color-mid: var(--mid);
+  --color-accent2: var(--accent2);
+  --color-light: var(--light);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--primary);
+  --color-accent-foreground: var(--primary-foreground);
+  --color-destructive: var(--primary);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root,
+[data-theme='lavender'] {
+  --background: #0d0822;
+  --deep: #4b2e83;
+  --mid: #6c44d9;
+  --primary: #9671f6;
+  --accent2: #bca6ff;
+  --light: #ddd0ff;
+  --foreground: #f5f2ff;
+}
+
+[data-theme='pistachio'] {
+  --background: #0c1a0b;
+  --deep: #1b3b1a;
+  --mid: #2e5d2c;
+  --primary: #8fcf6a;
+  --accent2: #5b8f43;
+  --light: #c7e9a5;
+  --foreground: #f3fbe6;
+}
+
+[data-theme='ruby'] {
+  --background: #170306;
+  --deep: #5b0a14;
+  --mid: #8f0417;
+  --primary: #ff4757;
+  --accent2: #e11d3a;
+  --light: #ffa3ae;
+  --foreground: #ffe8eb;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 1rem;
+  --primary-foreground: var(--background);
+  --muted-foreground: color-mix(in oklab, var(--foreground) 74%, var(--background));
+  --card: color-mix(in oklab, var(--deep) 22%, transparent);
+  --popover: color-mix(in oklab, var(--deep) 30%, var(--background));
+  --secondary: color-mix(in oklab, var(--deep) 35%, var(--background));
+  --border: color-mix(in oklab, var(--light) 14%, transparent);
+  --ring: var(--light);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    transition: background-color 0.6s ease;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    transition:
+      background-color 0.6s ease,
+      color 0.6s ease;
+  }
+  :focus-visible {
+    outline: 2px solid var(--light);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 45%, transparent);
+    color: var(--foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility font-condensed {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75;
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--deep) 18%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility glow-ambient {
+  background:
+    radial-gradient(60% 50% at 75% 20%, color-mix(in oklab, var(--mid) 30%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 10% 80%, color-mix(in oklab, var(--deep) 45%, transparent), transparent 70%);
+}
