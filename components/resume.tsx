@@ -4,13 +4,13 @@ import { resume } from '@/lib/portfolio-data'
 
 export function Resume() {
   return (
-    <Section id="resume" eyebrow="Resume" title="The one-page version">
+    <Section id="resume" eyebrow="Resume" title="The one-page version" accent="amber">
       <Reveal className="glass flex flex-col gap-4 rounded-3xl p-3 md:p-4">
         <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-1">
           <p className="text-sm text-muted-foreground">{resume.fileName}</p>
           <div className="flex flex-wrap gap-2">
             <PillLink href={resume.src} newTab>
-              <Maximize2 className="size-4" aria-hidden />
+              <Maximize2 className="size-4 text-primary" aria-hidden />
               Open full screen
             </PillLink>
             <PillLink href={resume.src} download={resume.fileName} variant="primary">

@@ -4,9 +4,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useTheme } from '@/components/theme-provider'
 import { heroActions, site } from '@/lib/portfolio-data'
-import { themes } from '@/lib/themes'
+import { heroPalette } from '@/lib/themes'
 import { cn } from '@/lib/utils'
 import { ParticlePortrait, type IntroClock } from './particle-portrait'
 
@@ -28,7 +27,6 @@ function supportsWebGL() {
 }
 
 export function Hero() {
-  const { theme } = useTheme()
   const [mode, setMode] = useState<Mode>('pending')
   const [stage, setStage] = useState<Stage>('spark')
   const [playingIntro, setPlayingIntro] = useState(false)
@@ -89,8 +87,9 @@ export function Hero() {
   return (
     <section
       id="top"
+      data-accent="lavender"
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-svh items-center overflow-hidden px-5 pt-28 pb-16 md:px-8"
+      className="relative isolate flex scroll-mt-20 min-h-svh items-center overflow-hidden px-5 pt-28 pb-16 md:px-8"
     >
       <div aria-hidden className="glow-ambient pointer-events-none absolute inset-0 -z-20" />
 
@@ -183,7 +182,7 @@ export function Hero() {
                 count={count}
                 clock={clock}
                 revealed={revealed}
-                palette={themes[theme]}
+                palette={heroPalette}
                 photoRef={photoRef}
                 onReady={handleReady}
               />

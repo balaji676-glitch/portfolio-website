@@ -3,26 +3,33 @@
 import { GithubIcon as Github } from '@/components/brand-icons'
 import { useState } from 'react'
 import { Modal } from '@/components/modal'
-import { PillLink, pillButtonClass, Reveal, Section } from '@/components/section'
+import { PillLink, Reveal, Section, solidPillButtonClass } from '@/components/section'
 import { projects, type Project } from '@/lib/portfolio-data'
+import type { AccentName } from '@/lib/themes'
 import { cn } from '@/lib/utils'
+
+const projectAccents: AccentName[] = ['ruby', 'pistachio', 'lavender']
 
 export function Projects() {
   const [active, setActive] = useState<Project | null>(null)
+  const activeIndex = active ? projects.findIndex((p) => p.id === active.id) : 0
 
   return (
-    <Section id="projects" eyebrow="Projects" title="What I've built">
+    <Section id="projects" eyebrow="Projects" title="What I've built" accent="ruby">
       <ul className="grid gap-5 md:grid-cols-3">
         {projects.map((project, i) => (
           <Reveal key={project.id} delay={i * 0.08} className="h-full">
-            <li className="glass group relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl p-6 transition-colors hover:border-light/30 md:p-7">
+            <li
+              data-accent={projectAccents[i % projectAccents.length]}
+              className="glass group relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl p-6 transition-colors hover:border-primary md:p-7"
+            >
               <div
                 aria-hidden
-                className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-mid/30 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+                className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-mid/30 opacity-60 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
               />
               <div className="flex flex-col gap-2">
-                <p className="text-sm font-medium text-light">{project.tagline}</p>
-                <h3 className="font-display text-2xl font-bold tracking-tight">{project.name}</h3>
+                <p className="text-sm font-medium text-primary">{project.tagline}</p>
+                <h3 className="font-display text-2xl font-bold tracking-tight text-light">{project.name}</h3>
                 <p className="leading-relaxed text-pretty text-muted-foreground">{project.summary}</p>
               </div>
               <ul className="flex flex-wrap gap-1.5" aria-label={`${project.name} stack`}>
@@ -36,7 +43,7 @@ export function Projects() {
                 <button
                   type="button"
                   onClick={() => setActive(project)}
-                  className={cn(pillButtonClass, 'bg-primary text-primary-foreground hover:bg-light')}
+                  className={solidPillButtonClass}
                 >
                   View details
                   <span className="sr-only">for {project.name}</span>
@@ -55,8 +62,8 @@ export function Projects() {
 
       <Modal open={active !== null} onClose={() => setActive(null)} title={active?.name ?? ''}>
         {active && (
-          <>
-            <p className="text-light">{active.tagline}</p>
+          <div data-accent={projectAccents[activeIndex % projectAccents.length]} className="flex flex-col gap-5">
+            <p className="text-primary">{active.tagline}</p>
             {active.role && <p className="text-sm text-muted-foreground">Role: {active.role}</p>}
             <ul className="flex flex-col gap-3">
               {active.details.map((d) => (
@@ -79,7 +86,7 @@ export function Projects() {
                 View code on GitHub
               </PillLink>
             )}
-          </>
+          </div>
         )}
       </Modal>
     </Section>

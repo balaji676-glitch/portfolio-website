@@ -137,7 +137,7 @@ export const experience: ExperienceItem[] = [
     company: 'Iconic Hub',
     summary:
       'Developed backend features for TutorGenie and integrated LLM-powered capabilities with backend APIs and application workflows.',
-    certificateUrl: 'https://bit.ly/3YeHGKe',
+    certificateUrl: 'https://bit.ly/4uBUNzD',
   },
   {
     id: 'codealpha',
@@ -155,7 +155,7 @@ export const experience: ExperienceItem[] = [
     role: 'Virtual Intern',
     company: 'Tata Consultancy Services',
     summary: 'Data analysis, predictive modelling and business reports that turned findings into clear insights.',
-    certificateUrl: 'https://bit.ly/4APskKF',
+    certificateUrl: 'https://bit.ly/4D8t92C',
   },
 ]
 
