@@ -1,3 +1,4 @@
+import { CursorEffects } from '@/components/cursor-effects'
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Figtree } from 'next/font/google'
@@ -100,6 +101,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         {children}
+        <CursorEffects />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

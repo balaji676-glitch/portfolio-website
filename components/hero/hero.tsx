@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { heroActions, site } from '@/lib/portfolio-data'
@@ -9,7 +9,6 @@ import { heroPalette } from '@/lib/themes'
 import { cn } from '@/lib/utils'
 import { ParticlePortrait, type IntroClock } from './particle-portrait'
 
-const INTRO_KEY = 'balaji-intro-played'
 const BACKDROP_AT = 2000
 const TEXT_AT = 2600
 const INTRO_END = 3500
@@ -30,7 +29,6 @@ export function Hero() {
   const [mode, setMode] = useState<Mode>('pending')
   const [stage, setStage] = useState<Stage>('spark')
   const [playingIntro, setPlayingIntro] = useState(false)
-  const [revealed, setRevealed] = useState(false)
   const [count, setCount] = useState(25000)
   const clock = useRef<IntroClock>({ start: Number.POSITIVE_INFINITY })
   const photoRef = useRef<HTMLImageElement>(null)
@@ -42,9 +40,6 @@ export function Hero() {
     clock.current.start = performance.now() - INTRO_END
     setStage('complete')
     setPlayingIntro(false)
-    try {
-      sessionStorage.setItem(INTRO_KEY, '1')
-    } catch {}
   }, [])
 
   useEffect(() => {
@@ -55,17 +50,8 @@ export function Hero() {
       return
     }
     setCount(window.matchMedia('(max-width: 767px), (pointer: coarse)').matches ? 8000 : 25000)
-    let played = false
-    try {
-      played = sessionStorage.getItem(INTRO_KEY) === '1'
-    } catch {}
     setMode('particles')
-    if (played) {
-      clock.current.start = Number.NEGATIVE_INFINITY
-      setStage('complete')
-    } else {
-      setPlayingIntro(true)
-    }
+    setPlayingIntro(true)
     return () => timers.current.forEach(clearTimeout)
   }, [])
 
@@ -93,16 +79,6 @@ export function Hero() {
     >
       <div aria-hidden className="glow-ambient pointer-events-none absolute inset-0 -z-20" />
 
-      <div
-        aria-hidden
-        className={cn(
-          'font-condensed pointer-events-none absolute inset-x-0 top-[30%] -z-10 text-center leading-none font-extrabold tracking-tight text-deep transition-all duration-[1400ms] ease-out select-none md:top-1/2 md:-translate-y-1/2',
-          'text-[27vw] md:text-[22vw]',
-          showBackdrop ? 'scale-100 opacity-70' : 'scale-95 opacity-0',
-        )}
-      >
-        {site.backdropWord}
-      </div>
 
       <div className="mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[1.05fr_1fr] md:gap-6">
         <div className="order-2 flex flex-col items-start gap-6 md:order-1">
@@ -153,7 +129,17 @@ export function Hero() {
           </motion.ul>
         </div>
 
-        <div className="order-1 flex flex-col items-center gap-5 md:order-2">
+        <div className="relative order-1 flex flex-col items-center gap-5 md:order-2">
+          <div
+            aria-hidden
+            className={cn(
+              'font-condensed pointer-events-none absolute inset-x-[-12%] top-1/2 -z-10 -translate-y-1/2 text-center leading-none font-extrabold tracking-tight whitespace-nowrap text-deep transition-all duration-[1400ms] ease-out select-none',
+              'text-[19vw] md:text-[10.5vw]',
+              showBackdrop ? 'scale-100 opacity-70' : 'scale-95 opacity-0',
+            )}
+          >
+            {site.backdropWord}
+          </div>
           <div
             className="relative aspect-[84/100] w-[min(72vw,22rem)] md:w-[min(40vw,30rem)]"
             style={{ maxHeight: '70svh' }}
@@ -181,7 +167,7 @@ export function Hero() {
                 aspect={site.photo.width / site.photo.height}
                 count={count}
                 clock={clock}
-                revealed={revealed}
+                revealed={false}
                 palette={heroPalette}
                 photoRef={photoRef}
                 onReady={handleReady}
@@ -213,20 +199,6 @@ export function Hero() {
             </AnimatePresence>
           </div>
 
-          {mode === 'particles' && (
-            <motion.button
-              type="button"
-              initial={false}
-              animate={showText ? { opacity: 1 } : { opacity: 0 }}
-              aria-pressed={revealed}
-              tabIndex={showText ? undefined : -1}
-              onClick={() => setRevealed((v) => !v)}
-              className="glass inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-light transition-colors hover:bg-secondary"
-            >
-              <Sparkles className="size-4" aria-hidden />
-              {revealed ? 'Back to particles' : 'Reveal'}
-            </motion.button>
-          )}
         </div>
       </div>
 

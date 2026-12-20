@@ -163,3 +163,23 @@
     radial-gradient(60% 50% at 75% 20%, color-mix(in oklab, var(--mid) 30%, transparent), transparent 70%),
     radial-gradient(50% 40% at 10% 80%, color-mix(in oklab, var(--deep) 45%, transparent), transparent 70%);
 }
+
+/* Cursor spotlight on cards (set by CursorEffects) */
+.glass.rounded-3xl {
+  position: relative;
+}
+.glass.rounded-3xl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx, -999px) var(--my, -999px),
+    color-mix(in oklab, var(--primary) 20%, transparent),
+    transparent 70%
+  );
+}
+li.glass.rounded-3xl {
+  transition: transform 0.2s ease-out, border-color 0.2s;
+}
